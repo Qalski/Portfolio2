@@ -1,4 +1,4 @@
-import { BookOpen, Utensils, FlaskConical, Music, Layers } from "lucide-react";
+import { ArrowRight, BookOpen, Utensils, FlaskConical, Music, Layers } from "lucide-react";
 import type { ComponentType, ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
