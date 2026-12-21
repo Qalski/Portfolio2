@@ -73,7 +73,7 @@ float fbm(vec2 p) {
 
 void main() {
   vec2 uv = vUv;
-  vec2 baseUv = coverUv(uv);
+
 
   float p = uProgress;
   float bell = 4.0 * p * (1.0 - p);
@@ -99,12 +99,13 @@ void main() {
   float edgeBand = 1.0 - smoothstep(0.0, edgeWidth * 1.6, abs(field - remapped));
   float pushAmount = ripple * edgeBand * 0.025 * bell;
   vec2 pushUv = uv + perp * pushAmount;
-  vec2 baseUvA = coverUv(pushUv);
-  vec2 baseUvB = coverUv(pushUv);
+  vec2 baseUvA = (coverUv(pushUv)-.5)*.66+vec2(.601,.414);
+  vec2 baseUvB = (coverUv(pushUv)-.5)*.92+vec2(.53,.444);
 
   vec4 texA = texture2D(uTexA, baseUvA);
   vec4 texB = texture2D(uTexB, baseUvB);
 
+  texA.rgb = vec3(dot(texA.rgb, vec3(.299,.587,.114))) * vec3(.96,1.,.988);
   vec4 color = mix(texA, texB, mask);
 
   float darken = edgeBand * 0.35 * bell;
@@ -232,6 +233,7 @@ export function PortraitMorph({
 
     Promise.all([loadImage(srcA, texA), loadImage(srcB, texB)])
       .then(() => {
+        if (!running) return;
         setReady(true);
         last = performance.now();
         tick();
@@ -314,7 +316,7 @@ export function PortraitMorph({
       ref={containerRef}
       role="img"
       aria-label={alt}
-      className={`${className ?? ""} relative h-full w-full grayscale`}
+      className={`${className ?? ""} relative h-full w-full`}
     >
       {!ready ? (
         <img

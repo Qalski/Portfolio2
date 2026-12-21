@@ -16,10 +16,7 @@ export const siteConfig = {
   keywords: [
     "portfolio",
     "personal site",
-    "Next.js",
-    "React",
-    "Tailwind CSS",
-    "TypeScript",
+    "Information systems", "UiTM", "Software testing", "Web development", "Internship",
   ],
 } as const;
 

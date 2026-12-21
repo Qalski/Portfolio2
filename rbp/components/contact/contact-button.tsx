@@ -39,13 +39,13 @@ export function ContactButton(): ReactNode {
     <motion.button
       type="button"
       layout
-      onClick={handleCopy}
+      onClick={() => {setOpen(true); void handleCopy()}}
       onHoverStart={() => setOpen(true)}
       onHoverEnd={() => setOpen(false)}
       onFocus={() => setOpen(true)}
       onBlur={() => setOpen(false)}
       aria-label={
-        copied ? "Email copied" : open ? `Copy ${EMAIL}` : "Show email"
+        copied ? "Email copied" : open ? `Copy ${EMAIL}` : "Copy email address"
       }
       transition={{ layout: ease(0.55) }}
       className="focus-visible:outline-ring bg-foreground text-background relative inline-flex h-11 cursor-pointer items-center justify-center rounded-xl px-5 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid"
@@ -105,7 +105,7 @@ export function ContactButton(): ReactNode {
               className="inline-flex items-center gap-2 whitespace-nowrap"
             >
               <Mail className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>Contact</span>
+              <span>Copy email</span>
             </motion.span>
           )}
         </AnimatePresence>

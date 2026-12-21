@@ -1,59 +1,52 @@
-import { Education } from "@/components/about/education";
-import { Experience } from "@/components/about/experience";
-import { PolaroidStrip } from "@/components/about/polaroid-strip";
-import { Skills } from "@/components/about/skills";
 import { Stack } from "@/components/about/stack";
+import { PrintButton } from "@/components/about/print-button";
 import { ContactCard } from "@/components/contact/contact-card";
 import { FadeIn } from "@/components/ui/motion-primitives";
 import { createMetadata } from "@/lib/metadata";
-import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 
-export const metadata: Metadata = createMetadata({
-  title: "About",
-  description: "About me, background, and how to get in touch.",
-  path: "/about",
-});
-
-export default function AboutPage(): ReactNode {
-  return (
-    <main id="main-content" className="flex flex-1 flex-col">
-      <section className="mx-auto w-full max-w-312 pt-40 sm:pt-56">
-        <PolaroidStrip />
-      </section>
-
-      <section className="mx-auto w-full max-w-160 px-6 pt-20 pb-16 sm:px-10 sm:pt-28 sm:pb-24">
-        <FadeIn delay={0.5}>
-          <div className="border-foreground/5 bg-foreground/1.5 dark:bg-foreground/3 rounded-4xl border p-8 sm:p-12">
-            <h1 className="text-foreground font-serif text-[1.75rem] font-medium tracking-tight sm:text-[2rem]">
-              Hello! I&rsquo;m{" "}
-              <span className="border-foreground/30 border-b pb-0.5">
-                Izham Haiqal
-              </span>
-              .
-            </h1>
-            <div className="text-foreground/75 mt-8 space-y-6 text-[17px] leading-[1.7] tracking-tight sm:text-[18px]">
-              <p>My full name is <strong className="text-foreground font-semibold">Muhammad Izham Haiqal bin Mohd Zamzuri</strong>. I live in Selangor, Malaysia, and study Information Systems Management at UiTM Puncak Perdana.</p>
-              <p>My first website brought my favourite music, photos and personal milestones together. Since then, I&rsquo;ve built a bookstore and worked with classmates on a restaurant ordering system. I enjoy figuring out what happens on both sides of the screen, from the buttons people click to the records stored in a database.</p>
-              <p>During my diploma at UiTM Rembau, I led <strong className="text-foreground font-semibold">Inkspire Future</strong>, our final-year SULAM community project. I divided tasks among classmates and coordinated with lecturers and a vendor. At Nasyrul Quran, I designed slides and infographics, organised records and set up equipment for events.</p>
-            </div>
-          </div>
-        </FadeIn>
-      </section>
-
-      <section className="mx-auto w-full max-w-[40rem] px-6 pb-20 sm:px-10 sm:pb-28">
-        <FadeIn delay={0.1}>
-          <div className="flex flex-col gap-10">
-            <Experience />
-            <Education />
-            <Skills />
-            <Stack />
-          </div>
-        </FadeIn>
-      </section>
-
-      <ContactCard />
-      <div className="h-12 sm:h-16" />
-    </main>
-  );
+export const metadata=createMetadata({title:"About",description:"Izham Haiqal’s experience, education and skills. Available for industrial training from 15 February to 30 July 2027.",path:"/about/"});
+const experience=[
+ ["Mar – Sep 2025","7-Eleven","Store Associate / Cashier","I handled payments, helped customers and restocked shelves during busy shifts."],
+ ["2025","Inkspire Future","Project Leader · SULAM","I led our final-year community project at UiTM Rembau, assigned tasks to classmates and coordinated with lecturers and a vendor."],
+ ["Jul – Sep 2024","Nasyrul Quran Complex","Administrative Intern","I organised records, prepared presentation slides and Instagram graphics, and set up audio and projection equipment for visiting groups."]
+];
+const education=[
+ ["Oct 2025 – Present","UiTM Puncak Perdana","Bachelor of Information Science (Hons.) in Information System Management","CGPA 3.52"],
+ ["2022 – 2025","UiTM Rembau","Diploma in Information Management","CGPA 3.43"],
+ ["2021","SMK Bandar Baru Bangi","Sijil Pelajaran Malaysia",""]
+];
+const skills=[
+ ["Programming","C++, PHP, JavaScript"],["Web development","HTML, CSS, React, Node.js, Wix"],
+ ["Databases","MySQL, PostgreSQL, Supabase"],["Development & hosting","VS Code, Laragon, phpMyAdmin, Render"],
+ ["Languages","Bahasa Melayu (native), English (intermediate)"],["Design & productivity","Microsoft Office, Canva, CapCut"]
+];
+export default function About(){
+ return <main id="main-content">
+  <div className="shell bio">
+   <FadeIn className="bio-head">
+    <div>
+      <p className="kicker">About me</p>
+      <h1>Izham <em>Haiqal.</em></h1>
+      <p className="fullname">Muhammad Izham Haiqal bin Mohd Zamzuri</p>
+      <p className="summary">I study Information Systems Management at UiTM Puncak Perdana in Selangor. I enjoy designing interfaces, organising data and writing C++ programs. I’m looking for a systems management internship where I can learn how a team runs and supports IT systems day to day.</p>
+      <div className="links"><PrintButton/><Link className="quiet" href="/projects">My projects <ArrowUpRight size={16}/></Link></div>
+    </div>
+    <img src="/Portfolio2/profile-photo.webp" width="607" height="1080" alt="Izham at UiTM Puncak Perdana"/>
+   </FadeIn>
+   <div className="print-only">Industrial training · 15 February – 30 July 2027<br/>izhamhaiqal12@gmail.com · +60 10-204 9108 · github.com/Qalski · qalski.github.io/Portfolio2</div>
+   {[experience,education].map((rows,i)=><section key={i} className="bio-part">
+    <h2>{i?"Education":"Experience"}</h2>
+    <div>{rows.map(([date,title,role,detail])=><article key={title}>
+     <div><h3>{title}</h3><span>{date}</span></div><strong>{role}</strong>{detail && <p>{detail}</p>}
+    </article>)}</div>
+   </section>)}
+   <section className="bio-part"><h2>Skills</h2><dl>{skills.map(([group,value])=><div key={group}><dt>{group}</dt><dd>{value}</dd></div>)}</dl></section>
+   <div className="print-only"><h2>Projects</h2><p><strong>Debuk Shop</strong> · Built a bookstore catalogue, persistent cart and admin dashboard with HTML, CSS and JavaScript.</p>
+   <p><strong>Foodle</strong> · Tested the ordering flow and documented bugs for a team café system built with React, Node.js and PostgreSQL.</p></div>
+   <div className="playground"><Stack/></div>
+  </div>
+  <ContactCard/>
+ </main>
 }

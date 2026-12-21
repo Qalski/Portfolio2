@@ -1,6 +1,6 @@
 "use client";
 
-import { Moon, Sun } from "lucide-react";
+import { Moon, Sun, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
 import { useTheme } from "next-themes";
 import Link from "next/link";
@@ -163,9 +163,11 @@ export function Nav(): ReactNode {
   }, [pillRect]);
 
   return (
+    <>
+      <div className="mast shell"><Link aria-label="Izham Haiqal home" className="monogram" href="/">IH<span>.</span></Link><a className="mail-top" href="mailto:izhamhaiqal12@gmail.com">Get in touch <ArrowUpRight size={16}/></a></div>
     <nav
       aria-label="Primary"
-      className="fixed top-6 left-1/2 z-50 -translate-x-1/2"
+      className="navdock fixed top-6 left-1/2 z-50 -translate-x-1/2"
     >
       <div className="bg-background border-foreground/8 flex items-center gap-1 rounded-full border p-1.5 shadow-sm">
         <ul ref={listRef} className="relative flex items-center gap-1">
@@ -213,6 +215,6 @@ export function Nav(): ReactNode {
         </ul>
         <NavThemeToggle />
       </div>
-    </nav>
+    </nav></>
   );
 }

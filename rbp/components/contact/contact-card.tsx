@@ -1,102 +1,23 @@
-import { Mail, Github, MessageCircle } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
-import type { ReactNode } from "react";
-
-import { ContactCardCtas } from "./contact-card-ctas";
+import { ArrowUp, ArrowUpRight, Github, MessageCircle } from "lucide-react";
 import { FadeIn } from "@/components/ui/motion-primitives";
+import { ContactButton } from "./contact-button";
 import { ShaderFlow } from "../shaders/shader-flow";
 
-export function ContactCard(): ReactNode {
-  return (
-    <section className="mx-auto my-12 w-full max-w-275 px-6 sm:my-20 sm:px-10">
-      <FadeIn>
-        <div className="border-foreground/8 bg-background relative w-full overflow-hidden rounded-4xl border p-1.5 shadow-sm">
-          <div className="relative w-full overflow-hidden rounded-[1.6rem]">
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_90%_110%_at_50%_50%,_rgba(0,0,0,1)_0%,_rgba(0,0,0,0.92)_40%,_rgba(0,0,0,0.7)_70%,_rgba(0,0,0,0.4)_90%,_rgba(0,0,0,0.15)_100%)] opacity-45 dark:opacity-25"
-            >
-              <ShaderFlow scale={3} brightness={3} />
-            </div>
-
-            <div className="relative grid gap-8 p-6 sm:gap-10 sm:p-7 md:grid-cols-[1.2fr_1fr] md:items-stretch md:gap-6 md:p-6">
-              <div className="flex flex-col gap-5">
-                <h2 className="text-foreground font-serif text-[2.25rem] leading-[1.05] font-medium tracking-tight sm:text-[2.75rem] lg:text-[3.25rem]">
-                  Let&rsquo;s connect
-                </h2>
-                <p className="text-foreground/65 mb-6 max-w-[29ch] text-[18px] leading-[1.4] tracking-tight sm:text-[22px]">
-                  I&rsquo;m looking for an industrial training placement in web development or information systems from 15 February to 30 July 2027.
-                </p>
-                <ContactCardCtas />
-              </div>
-
-              <div className="border-foreground/8 bg-background flex flex-col items-center justify-center gap-6 rounded-[1.1rem] border p-6 sm:p-8">
-                <div className="flex items-center gap-3 opacity-75">
-                  <SocialIcon
-                    href="mailto:izhamhaiqal12@gmail.com"
-                    label="Email"
-                    lucideIcon={Mail}
-                  />
-                  <SocialIcon
-                    href="https://github.com/Qalski" label="GitHub" lucideIcon={Github} />
-                  <SocialIcon href="https://wa.me/60102049108" label="WhatsApp" lucideIcon={MessageCircle}
-                  />
-                </div>
-                <div className="flex flex-col items-center gap-1 text-center">
-                  <p className="text-foreground/70 text-[13px] tracking-tight">
-                    2026 &copy; Built with Next.js
-                  </p>
-                  <p className="text-foreground/45 text-[12px] tracking-tight">
-                    By React Bits Pro
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </FadeIn>
-    </section>
-  );
-}
-
-function SocialIcon({
-  href,
-  label,
-  lucideIcon: LucideIcon,
-  imageSrc,
-}: {
-  href: string;
-  label: string;
-  lucideIcon?: React.ComponentType<{
-    className?: string;
-    strokeWidth?: number;
-  }>;
-  imageSrc?: string;
-}): ReactNode {
-  const isExternal = href.startsWith("http");
-  const props = isExternal
-    ? { target: "_blank", rel: "noopener noreferrer" }
-    : {};
-  return (
-    <Link
-      href={href}
-      aria-label={label}
-      className="border-foreground/8 hover:border-foreground/15 focus-visible:outline-ring bg-background text-foreground/70 hover:text-foreground inline-flex h-11 w-11 items-center justify-center rounded-xl border transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid"
-      {...props}
-    >
-      {LucideIcon ? (
-        <LucideIcon className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-      ) : imageSrc ? (
-        <Image
-          src={imageSrc}
-          alt=""
-          width={14}
-          height={14}
-          aria-hidden="true"
-          className="max-h-[14px] max-w-[14px] object-contain dark:invert"
-        />
-      ) : null}
-    </Link>
-  );
+export function ContactCard(){
+  return <footer className="shell foot">
+    <FadeIn className="callout">
+      <ShaderFlow className="absolute inset-0 h-full w-full opacity-40" scale={3.4} fadeCx={.93} fadeCy={.6} fadeRy={1.15} colorLowA={[.04,.085,.082]} colorHighA={[.43,.72,.55]}/>
+      <div><p className="kicker">Industrial training</p>
+        <h2>Let’s <em>connect.</em></h2>
+        <p>I’m looking for a systems management or web development placement from <strong>15 February to 30 July 2027.</strong></p>
+        <a className="email" href="mailto:izhamhaiqal12@gmail.com">izhamhaiqal12@gmail.com <ArrowUpRight size={21}/></a>
+      </div>
+      <div className="social">
+        <ContactButton/>
+        <a href="https://github.com/Qalski"><Github size={17}/>GitHub<ArrowUpRight size={15}/></a>
+        <a href="https://wa.me/60102049108"><MessageCircle size={17}/>WhatsApp<ArrowUpRight size={15}/></a>
+      </div>
+    </FadeIn>
+    <div className="baseline"><span>© {new Date().getFullYear()} Izham Haiqal</span><span>Built with Next.js · Design adapted from React Bits Pro</span><a href="#main-content">Back to top <ArrowUp size={15}/></a></div>
+  </footer>
 }

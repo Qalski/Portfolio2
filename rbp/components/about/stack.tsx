@@ -11,6 +11,10 @@ type Chip = {
 };
 
 const CHIPS: Chip[] = [
+  {label:"React", slug:"react", className:"bg-[#146485] text-white"},
+  {label:"Node.js", slug:"nodedotjs", className:"bg-[#137754] text-white"},
+  {label:"PostgreSQL", slug:"postgresql", className:"bg-[#245c9e] text-white"},
+  {label:"Render", slug:"render", className:"bg-[#181717] text-white"},
   {
     "label": "HTML",
     "slug": "html5",
@@ -247,11 +251,11 @@ export function Stack(): ReactNode {
     <div className="flex flex-col gap-3">
       <div className="flex items-center gap-3">
         <h3 className="text-foreground text-[15px] font-semibold tracking-tight">
-          Stack
+          My toolkit · Drag a skill to explore
         </h3>
       </div>
 
-      <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative h-40 overflow-hidden rounded-4xl border sm:h-64">
+      <div className="border-foreground/5 bg-foreground/2 dark:bg-foreground/5 relative h-80 overflow-hidden rounded-4xl border sm:h-64">
         <button
           type="button"
           onClick={() => setResetKey((k) => k + 1)}
