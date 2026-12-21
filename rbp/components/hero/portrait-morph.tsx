@@ -193,12 +193,15 @@ export function PortraitMorph({
     const mesh = new Mesh(gl, { geometry, program });
     mesh.setParent(scene);
 
+    let loaded = false;
     const resize = () => {
       const w = container.clientWidth;
       const h = container.clientHeight;
+      if (!w || !h) return;
       renderer.setSize(w, h);
 
       program.uniforms.uResolution.value = [w * renderer.dpr, h * renderer.dpr];
+      if (loaded) renderer.render({ scene });
     };
     const ro = new ResizeObserver(resize);
     ro.observe(container);
@@ -228,12 +231,13 @@ export function PortraitMorph({
       program.uniforms.uImageSize.value = imageSize;
 
       renderer.render({ scene });
-      raf = requestAnimationFrame(tick);
+      raf = Math.abs(target - progressRef.current) > .001 ? requestAnimationFrame(tick) : 0;
     };
 
     Promise.all([loadImage(srcA, texA), loadImage(srcB, texB)])
       .then(() => {
         if (!running) return;
+        loaded = true;
         setReady(true);
         last = performance.now();
         tick();
@@ -262,6 +266,7 @@ export function PortraitMorph({
       directionRef.current = computeEdgeDirection(x, y);
       lastPointerRef.current = { x, y, t: performance.now() };
       hoverRef.current = true;
+      if (loaded && !raf) tick();
     };
     const onPointerLeave = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();
@@ -273,6 +278,7 @@ export function PortraitMorph({
         number,
       ];
       hoverRef.current = false;
+      if (loaded && !raf) tick();
     };
     const onPointerMove = (e: PointerEvent) => {
       const rect = container.getBoundingClientRect();

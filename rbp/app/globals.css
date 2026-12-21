@@ -268,3 +268,30 @@ html,html.dark,body{background:#fff!important;color:#111!important;color-scheme:
 .bio-part h3{font-size:11pt}.bio-part article span{font-size:8pt}
 .bio-part article+article{margin-top:7pt}.bio-part dl{gap:2pt 16pt}
 }
+
+.intro>*,.bio-head>*,.callout>*,.work-grid>*,.bio-part>*{min-width:0}
+.photo{contain:inline-size}
+.photo canvas{max-width:100%;max-height:100%}
+h1 em,h2 em{letter-spacing:-.055em}
+.intro h1 span{margin-left:.045em}
+.role{text-wrap:balance}
+@media(max-width:760px){
+.intro,.bio-head,.work-grid,.callout,.bio-part{grid-template-columns:minmax(0,1fr)}
+.email{overflow-wrap:anywhere}
+.work-card summary{gap:5px}
+.work-card summary svg{flex-shrink:0}
+}
+@media(max-width:380px){
+.links{gap:15px}
+.links .solid{padding-inline:12px;gap:6px}
+.availability{font-size:9px}
+.callout{padding-inline:16px}
+.work-body li{font-size:11px;padding:4px 7px}
+.playground .h-80{height:27rem}
+}
+@media print{
+ .bio-part{break-inside:avoid}
+ .bio-head .fullname{font-size:17pt}
+ .bio-part article+article{margin-top:5pt}
+ .bio-part article span{font-size:8pt}
+}
